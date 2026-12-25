@@ -7,7 +7,7 @@ import android.view.accessibility.AccessibilityEvent;
 
 /** Catches the YouTube key (F1 on the ZTERCR21 remote) before the system's global key handler sees it. */
 public class ButtonService extends AccessibilityService {
-    private static final String TARGET = "io.gh.reisxd.tizentube.cobalt";
+    static final String TARGET = "io.gh.reisxd.tizentube.cobalt";
 
     @Override
     protected boolean onKeyEvent(KeyEvent event) {
