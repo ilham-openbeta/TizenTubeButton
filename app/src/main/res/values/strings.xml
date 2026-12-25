@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">TizenTube Button</string>
+    <string name="description">Opens TizenTube when the YouTube button on the remote is pressed. It reads remote key presses only and collects nothing.</string>
+</resources>
