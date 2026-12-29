@@ -108,6 +108,25 @@ adb uninstall id.web.ilham.tizentubebutton
 
 4. Copy the APK to the TV with Option A or Option B above.
 
+### Release build
+
+The release build is signed only when a `keystore.properties` file exists in the project root. This file is ignored by git. Create it with these keys:
+
+```properties
+storeFile=release-keystore.jks
+storePassword=<your password>
+keyAlias=<your alias>
+keyPassword=<your password>
+```
+
+Then build and find the signed APK at `app/build/outputs/apk/release/app-release.apk`:
+
+```sh
+./gradlew assembleRelease
+```
+
+Keep the keystore and the passwords safe. You need the same keystore for each update. Without `keystore.properties`, the release APK is unsigned.
+
 ## License
 
 This project is licensed under the MIT License. See [LICENSE](LICENSE).
