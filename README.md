@@ -13,14 +13,77 @@ It also adds a "Search on TizenTube" card to Assistant global search. When you s
 - Adds a TizenTube search card to Assistant global search.
 - Reads remote key presses only. It collects no data and has no network access.
 
-## Requirements
+## Install to the TV
+
+### Requirements
 
 - An Android TV device with Android 8.0 (API 26) or later.
 - TizenTube installed with the package `io.gh.reisxd.tizentube.cobalt`.
+- The APK file.
+- For the `adb` method only: [Android SDK](https://developer.android.com/studio) with `adb` (Android Platform Tools).
+
+### Option A: Install a normal APK (no adb)
+
+1. Download `app-debug.apk` from the [Releases](../../releases) page, or copy the APK you built.
+
+2. Put the APK file on a USB drive.
+
+3. Connect the USB drive to the TV.
+
+4. Open a file manager app on the TV, such as **File Commander** or **X-plore**.
+
+5. Find the APK on the USB drive and select it.
+
+6. Allow the file manager to install unknown apps when the TV asks.
+
+7. Select **Install**.
+
+8. Enable the accessibility service. The app needs it to read key presses:
+
+   - Open **Settings > Device Preferences > Accessibility**.
+   - Turn on **TizenTube Button**.
+
+9. Enable global search for the search card:
+
+   - Open **Settings > Device Preferences > Google Assistant > Searchable items** (the path can be different on some devices).
+   - Turn on **TizenTube Button**.
+
+10. Press the YouTube button on the remote. TizenTube opens.
+
+### Option B: Install with adb
+
+1. Enable **Developer options** and **USB debugging** (or **Network debugging**) on the TV.
+
+2. Connect `adb` to the TV:
+
+   ```sh
+   adb connect <TV-IP>:5555
+   ```
+
+   Accept the debugging prompt on the TV screen.
+
+3. Install the APK:
+
+   ```sh
+   adb install -r app-debug.apk
+   ```
+
+4. Enable the accessibility service and global search, as in Option A, steps 8 and 9.
+
+To uninstall:
+
+```sh
+adb uninstall id.web.ilham.tizentubebutton
+```
+
+## Build
+
+### Requirements
+
 - [Android SDK](https://developer.android.com/studio) with `adb` (Android Platform Tools).
 - JDK 17 or later for the Gradle build.
 
-## Build
+### Steps
 
 1. Clone the repository:
 
@@ -43,41 +106,7 @@ It also adds a "Search on TizenTube" card to Assistant global search. When you s
    app/build/outputs/apk/debug/app-debug.apk
    ```
 
-## Install to the TV
-
-1. Enable **Developer options** and **USB debugging** (or **Network debugging**) on the TV.
-
-2. Connect `adb` to the TV:
-
-   ```sh
-   adb connect <TV-IP>:5555
-   ```
-
-   Accept the debugging prompt on the TV screen.
-
-3. Install the APK:
-
-   ```sh
-   adb install -r app/build/outputs/apk/debug/app-debug.apk
-   ```
-
-4. Enable the accessibility service. The app needs it to read key presses:
-
-   - Open **Settings > Device Preferences > Accessibility**.
-   - Turn on **TizenTube Button**.
-
-5. Enable global search for the search card:
-
-   - Open **Settings > Device Preferences > Google Assistant > Searchable items** (the path can be different on some devices).
-   - Turn on **TizenTube Button**.
-
-6. Press the YouTube button on the remote. TizenTube opens.
-
-To uninstall:
-
-```sh
-adb uninstall id.web.ilham.tizentubebutton
-```
+4. Copy the APK to the TV with Option A or Option B above.
 
 ## License
 
