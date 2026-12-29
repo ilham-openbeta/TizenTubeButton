@@ -4,4 +4,21 @@
     <string name="search_card">Search \"%1$s\" on TizenTube</string>
     <string name="search_card_detail">TizenTube</string>
     <string name="search_settings">Search TizenTube</string>
+
+    <string name="main_subtitle">Check that both settings are on.</string>
+    <string name="status_on">ON</string>
+    <string name="status_off">OFF</string>
+    <string name="status_check">CHECK</string>
+    <string name="accessibility_title">Accessibility service</string>
+    <string name="accessibility_detail_on">On. The remote\'s YouTube button opens TizenTube.</string>
+    <string name="accessibility_detail_off">Off. The remote\'s YouTube button uses the normal YouTube app.</string>
+    <string name="open_accessibility_settings">Open accessibility settings</string>
+    <string name="search_title">Assistant search card</string>
+    <string name="search_detail_on">Listed in global search.</string>
+    <string name="search_detail_off">Not listed in global search.</string>
+    <string name="search_detail_unknown">This TV does not report the status.</string>
+    <string name="search_note">Google TV keeps the search switch in the Google app. Open Searchable items and check that TizenTube Button is on. Path: Settings &gt; Device Preferences &gt; Google Assistant &gt; Searchable items (the path can be different on some TVs).</string>
+    <string name="open_search_settings">Open search settings</string>
+    <string name="check_again">Check again</string>
+    <string name="settings_not_found">No settings screen found. Open Settings and look for Searchable items.</string>
 </resources>

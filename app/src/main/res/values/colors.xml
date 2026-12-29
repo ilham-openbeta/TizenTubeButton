@@ -1,0 +1,6 @@
+<resources>
+    <color name="ic_launcher_background">#D32F2F</color>
+    <color name="status_on">#6BD36B</color>
+    <color name="status_off">#FF6B6B</color>
+    <color name="status_check">#FFC857</color>
+</resources>

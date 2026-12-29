@@ -11,6 +11,7 @@ It also adds a "Search on TizenTube" card to Assistant global search. When you s
 - Opens TizenTube when you press the remote's YouTube button (`F1`).
 - Keeps the normal button behavior when TizenTube is not installed.
 - Adds a TizenTube search card to Assistant global search.
+- Has a launcher icon and a small screen that shows if the accessibility service and the search card are on, with buttons to open the settings.
 - Reads remote key presses only. It collects no data and has no network access.
 
 ## Install to the TV
@@ -38,17 +39,21 @@ It also adds a "Search on TizenTube" card to Assistant global search. When you s
 
 7. Select **Install**.
 
-8. Enable the accessibility service. The app needs it to read key presses:
+8. Open the **TizenTube Button** app from the TV app list. The screen shows if each setting is on.
 
-   - Open **Settings > Device Preferences > Accessibility**.
+9. Enable the accessibility service. The app needs it to read key presses:
+
+   - Select **Open accessibility settings** on the app screen, or open **Settings > Device Preferences > Accessibility**.
    - Turn on **TizenTube Button**.
 
-9. Enable global search for the search card:
+10. Enable global search for the search card:
 
-   - Open **Settings > Device Preferences > Google Assistant > Searchable items** (the path can be different on some devices).
+   - Select **Open search settings** on the app screen, or open **Settings > Device Preferences > Google Assistant > Searchable items** (the path can be different on some devices).
    - Turn on **TizenTube Button**.
 
-10. Press the YouTube button on the remote. TizenTube opens.
+11. Select **Check again** on the app screen. Both settings should show **ON**.
+
+12. Press the YouTube button on the remote. TizenTube opens.
 
 ### Option B: Install with adb
 
@@ -68,9 +73,17 @@ It also adds a "Search on TizenTube" card to Assistant global search. When you s
    adb install -r app-debug.apk
    ```
 
-4. Enable the accessibility service and global search, as in Option A, steps 8 and 9.
+4. Enable the accessibility service and global search, as in Option A, steps 9 and 10.
 
-To uninstall:
+### Uninstall
+
+From the TV:
+
+1. Open **Settings > Apps** (on some TVs: **Settings > Device Preferences > Apps**).
+2. Select **TizenTube Button**.
+3. Select **Uninstall**, then confirm.
+
+With adb:
 
 ```sh
 adb uninstall id.web.ilham.tizentubebutton
@@ -119,7 +132,7 @@ keyAlias=<your alias>
 keyPassword=<your password>
 ```
 
-Then build and find the signed APK at `app/build/outputs/apk/release/TizenTubeButton-<version>.apk` (for example, `TizenTubeButton-1.1.apk`):
+Then build and find the signed APK at `app/build/outputs/apk/release/TizenTubeButton-<version>.apk` (for example, `TizenTubeButton-1.2.apk`):
 
 ```sh
 ./gradlew assembleRelease
