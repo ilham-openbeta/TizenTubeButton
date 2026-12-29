@@ -119,7 +119,7 @@ keyAlias=<your alias>
 keyPassword=<your password>
 ```
 
-Then build and find the signed APK at `app/build/outputs/apk/release/app-release.apk`:
+Then build and find the signed APK at `app/build/outputs/apk/release/TizenTubeButton-<version>.apk` (for example, `TizenTubeButton-1.1.apk`):
 
 ```sh
 ./gradlew assembleRelease
