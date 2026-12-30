@@ -130,7 +130,7 @@
             android:layout_marginVertical="32dp"
             android:background="#33FFFFFF" />
 
-        <!-- Battery optimization status. -->
+        <!-- Energy optimization status. -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

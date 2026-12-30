@@ -143,7 +143,8 @@ public class MainActivity extends Activity {
 
     /**
      * Tries the direct "ignore battery optimization" dialog, then the app list.
-     * Android TV has no battery screen: it points these intents at an empty stub.
+     * Android TV points these intents at an empty stub. Its list is under Apps >
+     * Special app access > Energy optimization, which has no intent, so open Apps.
      */
     private void openBatterySettings() {
         Intent request = new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
@@ -151,7 +152,11 @@ public class MainActivity extends Activity {
         if (isSettingsAvailable(request) && tryStart(request)) return;
         Intent list = new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS);
         if (isSettingsAvailable(list) && tryStart(list)) return;
-        Toast.makeText(this, R.string.battery_not_found, Toast.LENGTH_LONG).show();
+        if (tryStart(new Intent(Settings.ACTION_APPLICATION_SETTINGS))) {
+            Toast.makeText(this, R.string.battery_path, Toast.LENGTH_LONG).show();
+        } else {
+            Toast.makeText(this, R.string.battery_not_found, Toast.LENGTH_LONG).show();
+        }
     }
 
     private boolean isSettingsAvailable(Intent intent) {

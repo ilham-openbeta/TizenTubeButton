@@ -19,11 +19,12 @@
     <string name="search_detail_unknown">This TV does not report the status.</string>
     <string name="search_note">Google TV keeps the search switch in the Google app. Open Searchable items and check that TizenTube Button is on. Path: Settings &gt; Device Preferences &gt; Google Assistant &gt; Searchable items (the path can be different on some TVs).</string>
     <string name="open_search_settings">Open search settings</string>
-    <string name="battery_title">Ignore battery optimization</string>
-    <string name="battery_detail_on">On. Android will not stop the service to save power.</string>
-    <string name="battery_detail_off">Off. Android can stop the service to save power. Turn it on if the button stops working after some time.</string>
-    <string name="open_battery_settings">Open battery optimization</string>
-    <string name="battery_not_found">This device has no battery optimization screen.</string>
+    <string name="battery_title">Energy optimization</string>
+    <string name="battery_detail_on">Not optimized. Android will not stop the service to save power.</string>
+    <string name="battery_detail_off">Optimized. Android can stop the service to save power. Set TizenTube Button to Not optimized.</string>
+    <string name="open_battery_settings">Open energy optimization</string>
+    <string name="battery_path">Select Special app access &gt; Energy optimization &gt; TizenTube Button.</string>
+    <string name="battery_not_found">No settings screen found. Open Settings &gt; Apps &gt; Special app access &gt; Energy optimization.</string>
     <string name="check_again">Check again</string>
     <string name="settings_not_found">No settings screen found. Open Settings and look for Searchable items.</string>
 </resources>

@@ -12,95 +12,142 @@ It also adds a "Search on TizenTube" card to Assistant global search. When you s
 - Keeps the normal button behavior when TizenTube is not installed.
 - Adds a TizenTube search card to Assistant global search.
 - Has a launcher banner that matches the app icon, with the text "TizenTube Button".
-- Has a small screen that shows if the accessibility service, the search card and the battery optimization exemption are on, with buttons to open the settings.
+- Has a small screen that shows if the accessibility service, the search card and the energy optimization exemption are on, with buttons to open the settings.
 - Reads remote key presses only. It collects no data and has no network access.
 
 ## Install to the TV
+
+Install the app with `adb`. On the test TV (ZTE B866F, Android TV 14), installing the APK from a file manager did not work.
 
 ### Requirements
 
 - An Android TV device with Android 8.0 (API 26) or later.
 - TizenTube installed with the package `io.gh.reisxd.tizentube.cobalt`.
-- The APK file.
-- For the `adb` method only: [Android SDK](https://developer.android.com/studio) with `adb` (Android Platform Tools).
+- The APK file, `TizenTubeButton.apk`.
+- A computer with `adb` ([Android SDK Platform Tools](https://developer.android.com/tools/releases/platform-tools)).
+- The TV and the computer on the same network.
 
-### Option A: Install a normal APK (no adb)
+### Connect adb over Wi-Fi
 
-1. Download `app-debug.apk` from the [Releases](../../releases) page, or copy the APK you built.
+First, turn on developer options on the TV:
 
-2. Put the APK file on a USB drive.
+1. Open **Settings > System > About**.
+2. Select **Android TV OS build** 7 times. The TV says that you are a developer.
+3. Open **Settings > System > Developer options**. The menu names and positions can be different on your TV.
 
-3. Connect the USB drive to the TV.
+Then use one of these two methods.
 
-4. Open a file manager app on the TV, such as **File Commander** or **X-plore**.
+**Wireless debugging (Android 11 or later)**
 
-5. Find the APK on the USB drive and select it.
-
-6. Allow the file manager to install unknown apps when the TV asks.
-
-7. Select **Install**.
-
-8. Open the **TizenTube Button** app from the TV app list. The screen shows if each setting is on.
-
-9. Enable the accessibility service. The app needs it to read key presses:
-
-   - Select **Open accessibility settings** on the app screen, or open **Settings > Device Preferences > Accessibility**.
-   - Turn on **TizenTube Button**.
-
-10. Turn off battery optimization for the app, if your TV has this setting:
-
-    - Select **Open battery optimization** on the app screen.
-    - Set **TizenTube Button** to not optimized.
-    - Many Android TVs do not have this screen. Then the app shows a short message and you can skip this step.
-
-11. Enable global search for the search card:
-
-    - Select **Open search settings** on the app screen, or open **Settings > Device Preferences > Google Assistant > Searchable items** (the path can be different on some devices).
-    - Turn on **TizenTube Button**.
-
-12. Select **Check again** on the app screen. All settings should show **ON**.
-
-13. Press the YouTube button on the remote. TizenTube opens.
-
-### Option B: Install with adb
-
-1. Enable **Developer options** and **USB debugging** (or **Network debugging**) on the TV.
-
-2. Connect `adb` to the TV:
+1. In **Developer options**, turn on **Wireless debugging**.
+2. Open **Wireless debugging** and select **Pair device with pairing code**. The TV shows a code and an address with a pairing port.
+3. On the computer, pair with that address. You do this only once for each computer:
 
    ```sh
-   adb connect <TV-IP>:5555
+   adb pair <TV-IP>:<PAIRING-PORT>
    ```
 
-   Accept the debugging prompt on the TV screen.
+   Type the pairing code when `adb` asks for it.
 
-3. Install the APK:
+4. Go back to the **Wireless debugging** screen. Read the **IP address & port** value. This port is different from the pairing port, and it can change after the TV restarts.
+5. Connect:
 
    ```sh
-   adb install -r app-debug.apk
+   adb connect <TV-IP>:<PORT>
    ```
 
-4. Enable the accessibility service, battery optimization (if present) and global search, as in Option A, steps 9 to 11.
+**Network debugging (port 5555)**
+
+Some TVs have **USB debugging** or **Network debugging** and no **Wireless debugging** menu. Turn it on, then connect:
+
+```sh
+adb connect <TV-IP>:5555
+```
+
+Accept the debugging prompt on the TV screen.
+
+**Check the connection**
+
+```sh
+adb devices
+```
+
+The TV must show as `device`. If `adb` lists more than one device, add `-s <TV-IP>:<PORT>` after `adb` in each command below.
+
+### Commands to install and set up
+
+Run these commands in order.
+
+1. Install the APK. If you downloaded a release file, use its name, for example `TizenTubeButton-1.4.apk`:
+
+   ```sh
+   adb install -r TizenTubeButton.apk
+   ```
+
+2. Read the accessibility services that are on now:
+
+   ```sh
+   adb shell settings get secure enabled_accessibility_services
+   ```
+
+3. Enable the TizenTube Button service. This setting is a list, so a new value replaces the old one.
+
+   If step 2 showed `null` or an empty line:
+
+   ```sh
+   adb shell settings put secure enabled_accessibility_services id.web.ilham.tizentubebutton/.ButtonService
+   ```
+
+   If step 2 showed other services, keep them. Add the new service after a colon:
+
+   ```sh
+   adb shell settings put secure enabled_accessibility_services <OLD-VALUE>:id.web.ilham.tizentubebutton/.ButtonService
+   ```
+
+4. Turn accessibility on:
+
+   ```sh
+   adb shell settings put secure accessibility_enabled 1
+   ```
+
+5. Turn off energy optimization for the app:
+
+   ```sh
+   adb shell dumpsys deviceidle whitelist +id.web.ilham.tizentubebutton
+   ```
+
+6. Open the app:
+
+   ```sh
+   adb shell am start -n id.web.ilham.tizentubebutton/.MainActivity
+   ```
+
+7. Enable global search for the search card. There is no `adb` command for this switch. Select **Open search settings** on the app screen, then turn on **TizenTube Button** under **Searchable items**.
+
+8. Select **Check again** on the app screen. All settings should show **ON**.
+
+9. Press the YouTube button on the remote. TizenTube opens.
+
+### Set up from the TV menus
+
+You can use the TV menus instead of steps 3 to 5:
+
+- **Accessibility service:** select **Open accessibility settings** on the app screen and turn on **TizenTube Button**.
+- **Energy optimization:** open **Settings > Apps > Special app access > Energy optimization**. Set **TizenTube Button** to **Not optimized**. The **Open energy optimization** button on the app screen opens the **Apps** screen for you.
 
 ### Uninstall
-
-From the TV:
-
-1. Open **Settings > Apps** (on some TVs: **Settings > Device Preferences > Apps**).
-2. Select **TizenTube Button**.
-3. Select **Uninstall**, then confirm.
-
-With adb:
 
 ```sh
 adb uninstall id.web.ilham.tizentubebutton
 ```
 
+Or, on the TV, open **Settings > Apps**, select **TizenTube Button**, then select **Uninstall**.
+
 ## Build
 
 ### Requirements
 
-- [Android SDK](https://developer.android.com/studio) with `adb` (Android Platform Tools).
+- [Android SDK](https://developer.android.com/studio).
 - JDK 17 or later for the Gradle build.
 
 ### Steps
@@ -123,10 +170,10 @@ adb uninstall id.web.ilham.tizentubebutton
 3. Find the APK at:
 
    ```sh
-   app/build/outputs/apk/debug/app-debug.apk
+   app/build/outputs/apk/debug/TizenTubeButton.apk
    ```
 
-4. Copy the APK to the TV with Option A or Option B above.
+4. Install the APK with the [commands above](#commands-to-install-and-set-up).
 
 ### Release build
 
@@ -139,7 +186,7 @@ keyAlias=<your alias>
 keyPassword=<your password>
 ```
 
-Then build and find the signed APK at `app/build/outputs/apk/release/TizenTubeButton-<version>.apk` (for example, `TizenTubeButton-1.3.apk`):
+Then build and find the signed APK at `app/build/outputs/apk/release/TizenTubeButton-<version>.apk` (for example, `TizenTubeButton-1.4.apk`):
 
 ```sh
 ./gradlew assembleRelease
