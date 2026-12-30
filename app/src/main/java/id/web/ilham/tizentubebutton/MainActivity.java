@@ -8,7 +8,9 @@ import android.content.ActivityNotFoundException;
 import android.content.ComponentName;
 import android.content.Intent;
 import android.content.pm.ResolveInfo;
+import android.net.Uri;
 import android.os.Bundle;
+import android.os.PowerManager;
 import android.provider.Settings;
 import android.view.accessibility.AccessibilityManager;
 import android.widget.Button;
@@ -27,6 +29,8 @@ public class MainActivity extends Activity {
     private TextView accessibilityDetail;
     private TextView searchStatus;
     private TextView searchDetail;
+    private TextView batteryStatus;
+    private TextView batteryDetail;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -37,11 +41,15 @@ public class MainActivity extends Activity {
         accessibilityDetail = findViewById(R.id.accessibility_detail);
         searchStatus = findViewById(R.id.search_status);
         searchDetail = findViewById(R.id.search_detail);
+        batteryStatus = findViewById(R.id.battery_status);
+        batteryDetail = findViewById(R.id.battery_detail);
 
         Button openAccessibility = findViewById(R.id.open_accessibility);
         openAccessibility.setOnClickListener(v -> open(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)));
         Button openSearch = findViewById(R.id.open_search);
         openSearch.setOnClickListener(v -> openSearchSettings());
+        Button openBattery = findViewById(R.id.open_battery);
+        openBattery.setOnClickListener(v -> openBatterySettings());
         Button checkAgain = findViewById(R.id.check_again);
         checkAgain.setOnClickListener(v -> refresh());
     }
@@ -62,6 +70,10 @@ public class MainActivity extends Activity {
         show(searchStatus, searchDetail, search,
                 search == ON ? R.string.search_detail_on
                         : search == OFF ? R.string.search_detail_off : R.string.search_detail_unknown);
+
+        boolean batteryIgnored = isIgnoringBatteryOptimizations();
+        show(batteryStatus, batteryDetail, batteryIgnored ? ON : OFF,
+                batteryIgnored ? R.string.battery_detail_on : R.string.battery_detail_off);
     }
 
     private void show(TextView statusView, TextView detailView, int status, int detailText) {
@@ -111,6 +123,12 @@ public class MainActivity extends Activity {
         return OFF;
     }
 
+    /** True when Android will not stop the service to save power. */
+    private boolean isIgnoringBatteryOptimizations() {
+        PowerManager manager = (PowerManager) getSystemService(POWER_SERVICE);
+        return manager != null && manager.isIgnoringBatteryOptimizations(getPackageName());
+    }
+
     private void open(Intent intent) {
         if (!tryStart(intent)) {
             Toast.makeText(this, R.string.settings_not_found, Toast.LENGTH_LONG).show();
@@ -121,6 +139,25 @@ public class MainActivity extends Activity {
     private void openSearchSettings() {
         if (tryStart(new Intent(Settings.ACTION_SEARCH_SETTINGS))) return;
         open(new Intent(Settings.ACTION_SETTINGS));
+    }
+
+    /**
+     * Tries the direct "ignore battery optimization" dialog, then the app list.
+     * Android TV has no battery screen: it points these intents at an empty stub.
+     */
+    private void openBatterySettings() {
+        Intent request = new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+                Uri.parse("package:" + getPackageName()));
+        if (isSettingsAvailable(request) && tryStart(request)) return;
+        Intent list = new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS);
+        if (isSettingsAvailable(list) && tryStart(list)) return;
+        Toast.makeText(this, R.string.battery_not_found, Toast.LENGTH_LONG).show();
+    }
+
+    private boolean isSettingsAvailable(Intent intent) {
+        ResolveInfo info = getPackageManager().resolveActivity(intent, 0);
+        return info != null && info.activityInfo != null
+                && !info.activityInfo.name.endsWith("EmptyStubActivity");
     }
 
     private boolean tryStart(Intent intent) {

@@ -11,7 +11,8 @@ It also adds a "Search on TizenTube" card to Assistant global search. When you s
 - Opens TizenTube when you press the remote's YouTube button (`F1`).
 - Keeps the normal button behavior when TizenTube is not installed.
 - Adds a TizenTube search card to Assistant global search.
-- Has a launcher icon and a small screen that shows if the accessibility service and the search card are on, with buttons to open the settings.
+- Has a launcher banner that matches the app icon, with the text "TizenTube Button".
+- Has a small screen that shows if the accessibility service, the search card and the battery optimization exemption are on, with buttons to open the settings.
 - Reads remote key presses only. It collects no data and has no network access.
 
 ## Install to the TV
@@ -46,14 +47,20 @@ It also adds a "Search on TizenTube" card to Assistant global search. When you s
    - Select **Open accessibility settings** on the app screen, or open **Settings > Device Preferences > Accessibility**.
    - Turn on **TizenTube Button**.
 
-10. Enable global search for the search card:
+10. Turn off battery optimization for the app, if your TV has this setting:
 
-   - Select **Open search settings** on the app screen, or open **Settings > Device Preferences > Google Assistant > Searchable items** (the path can be different on some devices).
-   - Turn on **TizenTube Button**.
+    - Select **Open battery optimization** on the app screen.
+    - Set **TizenTube Button** to not optimized.
+    - Many Android TVs do not have this screen. Then the app shows a short message and you can skip this step.
 
-11. Select **Check again** on the app screen. Both settings should show **ON**.
+11. Enable global search for the search card:
 
-12. Press the YouTube button on the remote. TizenTube opens.
+    - Select **Open search settings** on the app screen, or open **Settings > Device Preferences > Google Assistant > Searchable items** (the path can be different on some devices).
+    - Turn on **TizenTube Button**.
+
+12. Select **Check again** on the app screen. All settings should show **ON**.
+
+13. Press the YouTube button on the remote. TizenTube opens.
 
 ### Option B: Install with adb
 
@@ -73,7 +80,7 @@ It also adds a "Search on TizenTube" card to Assistant global search. When you s
    adb install -r app-debug.apk
    ```
 
-4. Enable the accessibility service and global search, as in Option A, steps 9 and 10.
+4. Enable the accessibility service, battery optimization (if present) and global search, as in Option A, steps 9 to 11.
 
 ### Uninstall
 
@@ -132,7 +139,7 @@ keyAlias=<your alias>
 keyPassword=<your password>
 ```
 
-Then build and find the signed APK at `app/build/outputs/apk/release/TizenTubeButton-<version>.apk` (for example, `TizenTubeButton-1.2.apk`):
+Then build and find the signed APK at `app/build/outputs/apk/release/TizenTubeButton-<version>.apk` (for example, `TizenTubeButton-1.3.apk`):
 
 ```sh
 ./gradlew assembleRelease

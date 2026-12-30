@@ -14,14 +14,14 @@ TizenTube Button is an Android TV app that makes the remote's YouTube button (`F
 
 ## Layout
 
-- `app/src/main/java/id/web/ilham/tizentubebutton/MainActivity.java` — launcher screen. It shows if the accessibility service and the Assistant search card are on, and opens the settings screens. The search status comes from `SearchManager.getSearchablesInGlobalSearch()`; no public API reads Google's "Searchable items" toggle, so the screen shows UNKNOWN when the TV does not report it.
+- `app/src/main/java/id/web/ilham/tizentubebutton/MainActivity.java` — launcher screen. It shows if the accessibility service, the Assistant search card and the battery optimization exemption are on, and opens the settings screens. The search status comes from `SearchManager.getSearchablesInGlobalSearch()`; no public API reads Google's "Searchable items" toggle, so the screen shows UNKNOWN when the TV does not report it. The battery status comes from `PowerManager.isIgnoringBatteryOptimizations()`; on Android TV the battery intents point to an empty stub, so the button shows a toast instead.
 - `app/src/main/java/id/web/ilham/tizentubebutton/ButtonService.java` — accessibility service. It filters key events and opens TizenTube on `KEYCODE_F1`.
 - `app/src/main/java/id/web/ilham/tizentubebutton/SearchActivity.java` — invisible activity. It turns a search query into a TizenTube search URL.
 - `app/src/main/java/id/web/ilham/tizentubebutton/SearchProvider.java` — content provider. It returns the global search suggestion card.
-- `app/src/main/AndroidManifest.xml` — components, intent filters and the TizenTube package query.
+- `app/src/main/AndroidManifest.xml` — components, intent filters, the `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` permission and the package queries (TizenTube, phone Settings, TV Settings).
 - `app/src/main/res/layout/activity_main.xml` — launcher screen layout.
-- `app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml`, `res/drawable/ic_launcher_foreground.xml`, `res/values/colors.xml` — adaptive launcher icon (minSdk 26, so no legacy icon).
-- `app/src/main/res/drawable-nodpi/card.png` — TV banner and search card image.
+- `app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml`, `res/drawable/ic_launcher_foreground.xml`, `res/values/colors.xml` — adaptive launcher icon (minSdk 26, so no legacy icon): red background, white TV and play symbol.
+- `app/src/main/res/drawable-nodpi/card.png` — TV banner and search card image (640x360): same red background and white TV and play icon as the app icon, with the text "TizenTube Button".
 - `app/src/main/res/xml/button_service.xml` — accessibility service config (key event filtering).
 - `app/src/main/res/xml/searchable.xml` — global search configuration.
 - `app/src/main/res/values/strings.xml` — all user-visible text.
